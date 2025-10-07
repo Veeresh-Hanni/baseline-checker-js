@@ -1,0 +1,83 @@
+<html>
+
+<head>
+    <title>Baseline Checker Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #2E8B57;
+        }
+
+        h2 {
+            color: #4682B4;
+        }
+
+        .baseline {
+            color: green;
+        }
+
+        .non-baseline {
+            color: red;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Baseline Checker Report</h1>
+    <p><strong>Total Files Scanned:</strong>
+        <%= total_files_scanned %>
+    </p>
+    <p><strong>Total Baseline Features Used:</strong>
+        <%= baseline_count %>
+    </p>
+    <p><strong>Total Non-Baseline Features Used:</strong>
+        <%= non_baseline_count %>
+    </p>
+    <% folders.forEach(folder=> { %>
+        <h2>
+            <%= folder.name %>
+        </h2>
+        <table>
+            <tr>
+                <th>Files Scanned</th>
+                <td>
+                    <%= folder.files_scanned %>
+                </td>
+            </tr>
+            <tr>
+                <th>Baseline Features</th>
+                <td class="baseline">
+                    <%= folder.baseline_features.join(', ') || ' None' %>
+                </td>
+            </tr>
+            <tr>
+                <th>Non-Baseline Features</th>
+                <td class="non-baseline">
+                    <%= folder.non_baseline_features.join(', ') || ' None' %>
+                </td>
+            </tr>
+        </table>
+        <% }); %>
+</body>
+
+</html>
